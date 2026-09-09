@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BemutatkozasRouteImport } from './routes/bemutatkozas'
+import { Route as KapcsolatRouteImport } from './routes/kapcsolat'
+import { Route as SzakteruletekRouteImport } from './routes/szakteruletek'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BemutatkozasRoute = BemutatkozasRouteImport.update({
+  id: '/bemutatkozas',
+  path: '/bemutatkozas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KapcsolatRoute = KapcsolatRouteImport.update({
+  id: '/kapcsolat',
+  path: '/kapcsolat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SzakteruletekRoute = SzakteruletekRouteImport.update({
+  id: '/szakteruletek',
+  path: '/szakteruletek',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bemutatkozas': typeof BemutatkozasRoute
+  '/kapcsolat': typeof KapcsolatRoute
+  '/szakteruletek': typeof SzakteruletekRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bemutatkozas': typeof BemutatkozasRoute
+  '/kapcsolat': typeof KapcsolatRoute
+  '/szakteruletek': typeof SzakteruletekRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bemutatkozas': typeof BemutatkozasRoute
+  '/kapcsolat': typeof KapcsolatRoute
+  '/szakteruletek': typeof SzakteruletekRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/bemutatkozas' | '/kapcsolat' | '/szakteruletek'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/bemutatkozas' | '/kapcsolat' | '/szakteruletek'
+  id: '__root__' | '/' | '/bemutatkozas' | '/kapcsolat' | '/szakteruletek'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BemutatkozasRoute: typeof BemutatkozasRoute
+  KapcsolatRoute: typeof KapcsolatRoute
+  SzakteruletekRoute: typeof SzakteruletekRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bemutatkozas': {
+      id: '/bemutatkozas'
+      path: '/bemutatkozas'
+      fullPath: '/bemutatkozas'
+      preLoaderRoute: typeof BemutatkozasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kapcsolat': {
+      id: '/kapcsolat'
+      path: '/kapcsolat'
+      fullPath: '/kapcsolat'
+      preLoaderRoute: typeof KapcsolatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/szakteruletek': {
+      id: '/szakteruletek'
+      path: '/szakteruletek'
+      fullPath: '/szakteruletek'
+      preLoaderRoute: typeof SzakteruletekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BemutatkozasRoute: BemutatkozasRoute,
+  KapcsolatRoute: KapcsolatRoute,
+  SzakteruletekRoute: SzakteruletekRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
