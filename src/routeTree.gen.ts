@@ -10,21 +10,34 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AdatkezelesiSzabalyzatRouteImport } from './routes/adatkezelesi-szabalyzat'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BemutatkozasRouteImport } from './routes/bemutatkozas'
 import { Route as KapcsolatRouteImport } from './routes/kapcsolat'
 import { Route as SzakteruletekRouteImport } from './routes/szakteruletek'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as SzakcikkekIndexRouteImport } from './routes/szakcikkek/index'
 import { Route as SzakcikkekSlugRouteImport } from './routes/szakcikkek/$slug'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdatkezelesiSzabalyzatRoute = AdatkezelesiSzabalyzatRouteImport.update({
   id: '/adatkezelesi-szabalyzat',
   path: '/adatkezelesi-szabalyzat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BemutatkozasRoute = BemutatkozasRouteImport.update({
@@ -42,6 +55,11 @@ const SzakteruletekRoute = SzakteruletekRouteImport.update({
   path: '/szakteruletek',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const SzakcikkekIndexRoute = SzakcikkekIndexRouteImport.update({
   id: '/szakcikkek/',
   path: '/szakcikkek/',
@@ -52,68 +70,93 @@ const SzakcikkekSlugRoute = SzakcikkekSlugRouteImport.update({
   path: '/szakcikkek/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/adatkezelesi-szabalyzat': typeof AdatkezelesiSzabalyzatRoute
+  '/auth': typeof AuthRoute
   '/bemutatkozas': typeof BemutatkozasRoute
   '/kapcsolat': typeof KapcsolatRoute
   '/szakteruletek': typeof SzakteruletekRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/szakcikkek/$slug': typeof SzakcikkekSlugRoute
   '/szakcikkek/': typeof SzakcikkekIndexRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/adatkezelesi-szabalyzat': typeof AdatkezelesiSzabalyzatRoute
+  '/auth': typeof AuthRoute
   '/bemutatkozas': typeof BemutatkozasRoute
   '/kapcsolat': typeof KapcsolatRoute
   '/szakteruletek': typeof SzakteruletekRoute
   '/szakcikkek/$slug': typeof SzakcikkekSlugRoute
   '/szakcikkek': typeof SzakcikkekIndexRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/adatkezelesi-szabalyzat': typeof AdatkezelesiSzabalyzatRoute
+  '/auth': typeof AuthRoute
   '/bemutatkozas': typeof BemutatkozasRoute
   '/kapcsolat': typeof KapcsolatRoute
   '/szakteruletek': typeof SzakteruletekRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/szakcikkek/$slug': typeof SzakcikkekSlugRoute
   '/szakcikkek/': typeof SzakcikkekIndexRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/adatkezelesi-szabalyzat'
+    | '/auth'
     | '/bemutatkozas'
     | '/kapcsolat'
     | '/szakteruletek'
+    | '/admin'
     | '/szakcikkek/$slug'
     | '/szakcikkek/'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/adatkezelesi-szabalyzat'
+    | '/auth'
     | '/bemutatkozas'
     | '/kapcsolat'
     | '/szakteruletek'
     | '/szakcikkek/$slug'
     | '/szakcikkek'
+    | '/admin'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/adatkezelesi-szabalyzat'
+    | '/auth'
     | '/bemutatkozas'
     | '/kapcsolat'
     | '/szakteruletek'
+    | '/_authenticated/admin'
     | '/szakcikkek/$slug'
     | '/szakcikkek/'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AdatkezelesiSzabalyzatRoute: typeof AdatkezelesiSzabalyzatRoute
+  AuthRoute: typeof AuthRoute
   BemutatkozasRoute: typeof BemutatkozasRoute
   KapcsolatRoute: typeof KapcsolatRoute
   SzakteruletekRoute: typeof SzakteruletekRoute
@@ -130,11 +173,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/adatkezelesi-szabalyzat': {
       id: '/adatkezelesi-szabalyzat'
       path: '/adatkezelesi-szabalyzat'
       fullPath: '/adatkezelesi-szabalyzat'
       preLoaderRoute: typeof AdatkezelesiSzabalyzatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bemutatkozas': {
@@ -158,6 +215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SzakteruletekRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/szakcikkek/': {
       id: '/szakcikkek/'
       path: '/szakcikkek'
@@ -172,12 +236,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SzakcikkekSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AdatkezelesiSzabalyzatRoute: AdatkezelesiSzabalyzatRoute,
+  AuthRoute: AuthRoute,
   BemutatkozasRoute: BemutatkozasRoute,
   KapcsolatRoute: KapcsolatRoute,
   SzakteruletekRoute: SzakteruletekRoute,
