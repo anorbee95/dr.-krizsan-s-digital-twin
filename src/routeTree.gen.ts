@@ -20,6 +20,9 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as SzakcikkekIndexRouteImport } from './routes/szakcikkek/index'
 import { Route as SzakcikkekSlugRouteImport } from './routes/szakcikkek/$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminSzakcikkekIndexRouteImport } from './routes/_authenticated/admin/szakcikkek/index'
+import { Route as AuthenticatedAdminSzakcikkekIdRouteImport } from './routes/_authenticated/admin/szakcikkek/$id'
+import { Route as AuthenticatedAdminSzakcikkekUjRouteImport } from './routes/_authenticated/admin/szakcikkek/uj'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -75,6 +78,24 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const AuthenticatedAdminSzakcikkekIndexRoute =
+  AuthenticatedAdminSzakcikkekIndexRouteImport.update({
+    id: '/szakcikkek/',
+    path: '/szakcikkek/',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminSzakcikkekIdRoute =
+  AuthenticatedAdminSzakcikkekIdRouteImport.update({
+    id: '/szakcikkek/$id',
+    path: '/szakcikkek/$id',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminSzakcikkekUjRoute =
+  AuthenticatedAdminSzakcikkekUjRouteImport.update({
+    id: '/szakcikkek/uj',
+    path: '/szakcikkek/uj',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -87,6 +108,9 @@ export interface FileRoutesByFullPath {
   '/szakcikkek/$slug': typeof SzakcikkekSlugRoute
   '/szakcikkek/': typeof SzakcikkekIndexRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/szakcikkek/$id': typeof AuthenticatedAdminSzakcikkekIdRoute
+  '/admin/szakcikkek/uj': typeof AuthenticatedAdminSzakcikkekUjRoute
+  '/admin/szakcikkek/': typeof AuthenticatedAdminSzakcikkekIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -98,6 +122,9 @@ export interface FileRoutesByTo {
   '/szakcikkek/$slug': typeof SzakcikkekSlugRoute
   '/szakcikkek': typeof SzakcikkekIndexRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/szakcikkek/$id': typeof AuthenticatedAdminSzakcikkekIdRoute
+  '/admin/szakcikkek/uj': typeof AuthenticatedAdminSzakcikkekUjRoute
+  '/admin/szakcikkek': typeof AuthenticatedAdminSzakcikkekIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -112,6 +139,9 @@ export interface FileRoutesById {
   '/szakcikkek/$slug': typeof SzakcikkekSlugRoute
   '/szakcikkek/': typeof SzakcikkekIndexRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/szakcikkek/$id': typeof AuthenticatedAdminSzakcikkekIdRoute
+  '/_authenticated/admin/szakcikkek/uj': typeof AuthenticatedAdminSzakcikkekUjRoute
+  '/_authenticated/admin/szakcikkek/': typeof AuthenticatedAdminSzakcikkekIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -126,6 +156,9 @@ export interface FileRouteTypes {
     | '/szakcikkek/$slug'
     | '/szakcikkek/'
     | '/admin/'
+    | '/admin/szakcikkek/$id'
+    | '/admin/szakcikkek/uj'
+    | '/admin/szakcikkek/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -137,6 +170,9 @@ export interface FileRouteTypes {
     | '/szakcikkek/$slug'
     | '/szakcikkek'
     | '/admin'
+    | '/admin/szakcikkek/$id'
+    | '/admin/szakcikkek/uj'
+    | '/admin/szakcikkek'
   id:
     | '__root__'
     | '/'
@@ -150,6 +186,9 @@ export interface FileRouteTypes {
     | '/szakcikkek/$slug'
     | '/szakcikkek/'
     | '/_authenticated/admin/'
+    | '/_authenticated/admin/szakcikkek/$id'
+    | '/_authenticated/admin/szakcikkek/uj'
+    | '/_authenticated/admin/szakcikkek/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -243,16 +282,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/szakcikkek/': {
+      id: '/_authenticated/admin/szakcikkek/'
+      path: '/szakcikkek'
+      fullPath: '/admin/szakcikkek/'
+      preLoaderRoute: typeof AuthenticatedAdminSzakcikkekIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/szakcikkek/$id': {
+      id: '/_authenticated/admin/szakcikkek/$id'
+      path: '/szakcikkek/$id'
+      fullPath: '/admin/szakcikkek/$id'
+      preLoaderRoute: typeof AuthenticatedAdminSzakcikkekIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/szakcikkek/uj': {
+      id: '/_authenticated/admin/szakcikkek/uj'
+      path: '/szakcikkek/uj'
+      fullPath: '/admin/szakcikkek/uj'
+      preLoaderRoute: typeof AuthenticatedAdminSzakcikkekUjRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminSzakcikkekIdRoute: typeof AuthenticatedAdminSzakcikkekIdRoute
+  AuthenticatedAdminSzakcikkekUjRoute: typeof AuthenticatedAdminSzakcikkekUjRoute
+  AuthenticatedAdminSzakcikkekIndexRoute: typeof AuthenticatedAdminSzakcikkekIndexRoute
 }
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
     AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+    AuthenticatedAdminSzakcikkekIdRoute: AuthenticatedAdminSzakcikkekIdRoute,
+    AuthenticatedAdminSzakcikkekUjRoute: AuthenticatedAdminSzakcikkekUjRoute,
+    AuthenticatedAdminSzakcikkekIndexRoute:
+      AuthenticatedAdminSzakcikkekIndexRoute,
   }
 
 const AuthenticatedAdminRouteRouteWithChildren =
