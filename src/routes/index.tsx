@@ -7,6 +7,8 @@ import { PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 import { HOME_INTRO, PRACTICE_AREAS, SITE } from "@/content/site";
 import { listPublishedPosts } from "@/lib/blog.functions";
+import BG from "../assets/bg.avif";
+import Krizsan from "../assets/krizsan.avif";
 
 const postsQuery = queryOptions({
   queryKey: ["published-posts"],
@@ -48,8 +50,15 @@ function Home() {
 
   return (
     <PageShell>
-      <section className="relative bg-primary text-primary-foreground">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-24 md:grid-cols-2 md:items-center">
+      <section
+        className="relative overflow-hidden bg-transparent text-primary-foreground"
+        style={{
+          backgroundImage: `linear-gradient(rgba(21, 58, 132, 0.28), rgba(21, 58, 132, 0.28))`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:py-24 md:grid-cols-2 md:items-center">
           <div>
             <p className="text-sm uppercase tracking-[0.3em] text-accent">
               Elhivatottság, szakértelem, eredmény
@@ -62,7 +71,11 @@ function Home() {
               vállalkozásoknak, Budapesten és az ország egész területén.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button
+                asChild
+                size="lg"
+                className="bg-accent text-accent-foreground hover:bg-accent/90"
+              >
                 <Link to="/kapcsolat">
                   Konzultálni szeretnék! <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
@@ -77,25 +90,33 @@ function Home() {
               </Button>
             </div>
           </div>
-          <div className="aspect-[4/5] w-full max-w-sm justify-self-center rounded-xl border border-accent/30 bg-primary-foreground/5" />
+          <div className="aspect-[4/5] w-full max-w-sm justify-self-center rounded-xl border border-accent/30 bg-primary-foreground/5">
+            <img
+              src={Krizsan}
+              alt="dr. Krizsán Zoltán ügyvéd"
+              className="h-full w-full rounded-xl object-cover"
+            />
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-20">
-        <h2 className="text-3xl font-semibold text-primary">Üdvözlöm Önt!</h2>
-        <div className="mt-6 space-y-4 text-muted-foreground">
-          {HOME_INTRO.map((paragraph) => (
-            <p key={paragraph.slice(0, 30)}>{paragraph}</p>
-          ))}
+      <section className="w-full bg-white py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-3xl font-semibold text-primary">Üdvözlöm Önt!</h2>
+          <div className="mt-6 space-y-4 text-muted-foreground">
+            {HOME_INTRO.map((paragraph) => (
+              <p key={paragraph.slice(0, 30)}>{paragraph}</p>
+            ))}
+          </div>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {VALUES.map((value) => (
+              <li key={value} className="flex items-start gap-3 text-sm text-foreground">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                {value}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-          {VALUES.map((value) => (
-            <li key={value} className="flex items-start gap-3 text-sm text-foreground">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-              {value}
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="bg-secondary py-20">

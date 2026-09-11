@@ -1,20 +1,41 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Logo from "../../assets/logo.avif";
 
 import { NAV, SITE } from "@/content/site";
 
 export function Header() {
+  const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const hasTransparentHeader = !scrolled;
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [location.pathname]);
 
   return (
-    <header className="sticky top-0 z-50 bg-primary text-primary-foreground">
+    <header
+      className={[
+        "sticky top-0 z-50 text-primary-foreground transition-all duration-200",
+        hasTransparentHeader
+          ? "bg-[rgba(21,58,132,0.35)] shadow-sm backdrop-blur-[2px]"
+          : "bg-primary",
+      ].join(" ")}
+    >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
-        <Link to="/" className="flex flex-col leading-tight" onClick={() => setOpen(false)}>
-          <span className="font-semibold tracking-wide text-accent">dr. Krizsán Zoltán</span>
-          <span className="text-xs uppercase tracking-[0.2em] text-primary-foreground/70">
-            egyéni ügyvéd
-          </span>
+        <Link to="/" className="flex h-full items-center" onClick={() => setOpen(false)}>
+          <img
+            src={Logo}
+            alt="dr. Krizsán Zoltán ügyvéd"
+            className="h-full w-auto object-contain"
+          />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -41,7 +62,12 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-primary-foreground/10 bg-primary px-4 pb-4 md:hidden">
+        <nav
+          className={[
+            "border-t border-primary-foreground/10 px-4 pb-4 md:hidden",
+            hasTransparentHeader ? "bg-[rgba(21,58,132,0.35)]" : "bg-primary",
+          ].join(" ")}
+        >
           {NAV.map((item) => (
             <Link
               key={item.to}
