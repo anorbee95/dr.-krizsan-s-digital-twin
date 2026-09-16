@@ -9,6 +9,15 @@ import { HOME_INTRO, PRACTICE_AREAS, SITE } from "@/content/site";
 import { listPublishedPosts } from "@/lib/blog.functions";
 import BG from "../assets/bg.avif";
 import Krizsan from "../assets/krizsan.avif";
+import SzerzodesekIcon from "../assets/svg/szerzodesek.svg";
+import IngatlanIcon from "../assets/svg/ingatlan.svg";
+import GazdasagiIcon from "../assets/svg/gazdasagi.svg";
+import BiztositasIcon from "../assets/svg/biztositas.svg";
+import KozlekedesIcon from "../assets/svg/kozlekedes.svg";
+import MunkaIcon from "../assets/svg/munka.svg";
+import PerkepviseletIcon from "../assets/svg/perkepviselet.svg";
+import KoveteleskezelesIcon from "../assets/svg/koveteleskezeles.svg";
+import KarteritesIcon from "../assets/svg/karterites.svg";
 
 const postsQuery = queryOptions({
   queryKey: ["published-posts"],
@@ -44,6 +53,30 @@ const VALUES = [
   "Eredményorientáltság – célom az Ön érdekeinek érvényesítése",
   "Érthetőség – jogi szakzsargon helyett világos válaszok",
 ];
+
+const PRACTICE_AREA_ICONS: Record<string, string> = {
+  "Szerződések joga": SzerzodesekIcon,
+  Ingatlanjog: IngatlanIcon,
+  "Biztosítási jog": BiztositasIcon,
+  "Közlekedési jog (gépjárműjogviták)": KozlekedesIcon,
+  "Gazdasági- és társasági jog (cégjog)": GazdasagiIcon,
+  Munkajog: MunkaIcon,
+  Perképviselet: PerkepviseletIcon,
+  Követeléskezelés: KoveteleskezelesIcon,
+  Kártérítés: KarteritesIcon,
+};
+
+const PRACTICE_AREA_ANCHORS: Record<string, string> = {
+  "Szerződések joga": "szerzodesek-joga",
+  Ingatlanjog: "ingatlanjog",
+  "Biztosítási jog": "biztositasi-jog",
+  "Közlekedési jog (gépjárműjogviták)": "kozlekedesi-jog",
+  "Gazdasági- és társasági jog (cégjog)": "gazdasagi-es-tarsasagi-jog",
+  Munkajog: "munkajog",
+  Perképviselet: "perkepviselet",
+  Követeléskezelés: "koveteleskezeles",
+  Kártérítés: "karterites",
+};
 
 function Home() {
   const { data: posts } = useSuspenseQuery(postsQuery);
@@ -127,8 +160,21 @@ function Home() {
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {PRACTICE_AREAS.map((area) => (
-              <article key={area.title} className="rounded-xl border border-border bg-card p-6">
-                <h3 className="text-lg font-semibold text-primary">{area.title}</h3>
+              <Link
+                key={area.title}
+                to="/szakteruletek"
+                hash={PRACTICE_AREA_ANCHORS[area.title]}
+                className="rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-md"
+              >
+                <div className="flex items-center gap-3">
+                  <img
+                    src={PRACTICE_AREA_ICONS[area.title]}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-8 w-8 shrink-0 object-contain"
+                  />
+                  <h3 className="text-lg font-semibold text-primary">{area.title}</h3>
+                </div>
                 <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
                   {area.items.map((item) => (
                     <li key={item} className="flex gap-2">
@@ -137,7 +183,7 @@ function Home() {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </Link>
             ))}
           </div>
           <div className="mt-10">

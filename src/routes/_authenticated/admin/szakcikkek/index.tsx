@@ -40,8 +40,16 @@ function AdminPosts() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-primary">Szakcikkek</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-6 shadow-sm">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            Tartalomkezelés
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold text-primary">Szakcikkek</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Kezeld a weboldalon megjelenő szakmai tartalmakat.
+          </p>
+        </div>
         <Button asChild>
           <Link to="/admin/szakcikkek/uj">Új szakcikk</Link>
         </Button>
@@ -58,7 +66,7 @@ function AdminPosts() {
         {(data ?? []).map((post) => (
           <div
             key={post.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-5"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md"
           >
             <div>
               <h2 className="font-semibold text-primary">{post.title}</h2>

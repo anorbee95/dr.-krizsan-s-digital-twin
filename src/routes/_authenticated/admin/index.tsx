@@ -60,10 +60,13 @@ function Submissions() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-xl border border-border bg-card p-6 shadow-sm">
         <div>
-          <h1 className="text-2xl font-semibold text-primary">Megkeresések</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            Admin felület
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold text-primary">Megkeresések</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             Összesen {data?.length ?? 0} üzenet, ebből {newCount} új.
           </p>
         </div>
@@ -71,7 +74,7 @@ function Submissions() {
           placeholder="Keresés név, email, üzenet…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="max-w-xs bg-card"
+          className="max-w-xs bg-background"
         />
       </div>
 
@@ -84,7 +87,10 @@ function Submissions() {
 
       <div className="space-y-4">
         {items.map((item) => (
-          <article key={item.id} className="rounded-xl border border-border bg-card p-5">
+          <article
+            key={item.id}
+            className="rounded-xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md"
+          >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="font-semibold text-primary">{item.name}</h2>
@@ -122,7 +128,8 @@ function Submissions() {
                   size="sm"
                   variant="outline"
                   onClick={() => {
-                    if (confirm("Biztosan törli ezt a megkeresést?")) deleteMutation.mutate(item.id);
+                    if (confirm("Biztosan törli ezt a megkeresést?"))
+                      deleteMutation.mutate(item.id);
                   }}
                 >
                   Törlés
