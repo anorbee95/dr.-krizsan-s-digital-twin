@@ -97,7 +97,7 @@ const postSchema = z.object({
     .min(3)
     .max(200)
     .regex(/^[a-z0-9-]+$/, "Csak kisbetű, szám és kötőjel használható"),
-  excerpt: z.string().trim().max(500).optional().or(z.literal("")),
+  excerpt: z.string().trim().max(2000).optional().or(z.literal("")),
   cover_image_url: z.string().trim().max(1000).optional().or(z.literal("")),
   content: z.string().max(200000),
   published: z.boolean(),
