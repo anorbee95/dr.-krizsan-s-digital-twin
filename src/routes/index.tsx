@@ -163,7 +163,7 @@ function Home() {
               <Link
                 key={area.title}
                 to="/szakteruletek"
-                hash={PRACTICE_AREA_ANCHORS[area.title]}
+                hash={PRACTICE_AREA_ANCHORS[area.title] ?? ""}
                 className="rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-md"
               >
                 <div className="flex items-center gap-3">
