@@ -23,6 +23,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminSzakcikkekIndexRouteImport } from './routes/_authenticated/admin/szakcikkek/index'
 import { Route as AuthenticatedAdminSzakcikkekIdRouteImport } from './routes/_authenticated/admin/szakcikkek/$id'
 import { Route as AuthenticatedAdminSzakcikkekUjRouteImport } from './routes/_authenticated/admin/szakcikkek/uj'
+import { Route as ApiPublicBlogImageSplatRouteImport } from './routes/api/public/blog-image/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -96,6 +97,11 @@ const AuthenticatedAdminSzakcikkekUjRoute =
     path: '/szakcikkek/uj',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const ApiPublicBlogImageSplatRoute = ApiPublicBlogImageSplatRouteImport.update({
+  id: '/api/public/blog-image/$',
+  path: '/api/public/blog-image/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/szakcikkek/$id': typeof AuthenticatedAdminSzakcikkekIdRoute
   '/admin/szakcikkek/uj': typeof AuthenticatedAdminSzakcikkekUjRoute
+  '/api/public/blog-image/$': typeof ApiPublicBlogImageSplatRoute
   '/admin/szakcikkek/': typeof AuthenticatedAdminSzakcikkekIndexRoute
 }
 export interface FileRoutesByTo {
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/szakcikkek/$id': typeof AuthenticatedAdminSzakcikkekIdRoute
   '/admin/szakcikkek/uj': typeof AuthenticatedAdminSzakcikkekUjRoute
+  '/api/public/blog-image/$': typeof ApiPublicBlogImageSplatRoute
   '/admin/szakcikkek': typeof AuthenticatedAdminSzakcikkekIndexRoute
 }
 export interface FileRoutesById {
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/szakcikkek/$id': typeof AuthenticatedAdminSzakcikkekIdRoute
   '/_authenticated/admin/szakcikkek/uj': typeof AuthenticatedAdminSzakcikkekUjRoute
+  '/api/public/blog-image/$': typeof ApiPublicBlogImageSplatRoute
   '/_authenticated/admin/szakcikkek/': typeof AuthenticatedAdminSzakcikkekIndexRoute
 }
 export interface FileRouteTypes {
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/admin/szakcikkek/$id'
     | '/admin/szakcikkek/uj'
+    | '/api/public/blog-image/$'
     | '/admin/szakcikkek/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin/szakcikkek/$id'
     | '/admin/szakcikkek/uj'
+    | '/api/public/blog-image/$'
     | '/admin/szakcikkek'
   id:
     | '__root__'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/_authenticated/admin/szakcikkek/$id'
     | '/_authenticated/admin/szakcikkek/uj'
+    | '/api/public/blog-image/$'
     | '/_authenticated/admin/szakcikkek/'
   fileRoutesById: FileRoutesById
 }
@@ -201,6 +213,7 @@ export interface RootRouteChildren {
   SzakteruletekRoute: typeof SzakteruletekRoute
   SzakcikkekSlugRoute: typeof SzakcikkekSlugRoute
   SzakcikkekIndexRoute: typeof SzakcikkekIndexRoute
+  ApiPublicBlogImageSplatRoute: typeof ApiPublicBlogImageSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -303,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSzakcikkekUjRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/api/public/blog-image/$': {
+      id: '/api/public/blog-image/$'
+      path: '/api/public/blog-image/$'
+      fullPath: '/api/public/blog-image/$'
+      preLoaderRoute: typeof ApiPublicBlogImageSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -348,6 +368,7 @@ const rootRouteChildren: RootRouteChildren = {
   SzakteruletekRoute: SzakteruletekRoute,
   SzakcikkekSlugRoute: SzakcikkekSlugRoute,
   SzakcikkekIndexRoute: SzakcikkekIndexRoute,
+  ApiPublicBlogImageSplatRoute: ApiPublicBlogImageSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
