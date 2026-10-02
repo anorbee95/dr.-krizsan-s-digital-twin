@@ -1,13 +1,16 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { ImagePlus } from "lucide-react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { RichEditor } from "@/components/site/RichEditor";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { savePost } from "@/lib/admin.functions";
+import { uploadBlogImage } from "@/lib/upload-image";
 
 export type PostValues = {
   id?: string;
@@ -35,9 +38,25 @@ export function PostEditor({ initial }: { initial: PostValues }) {
   const navigate = useNavigate();
   const [values, setValues] = useState<PostValues>(initial);
   const [pending, setPending] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const coverRef = useRef<HTMLInputElement>(null);
 
   function set<K extends keyof PostValues>(key: K, value: PostValues[K]) {
     setValues((v) => ({ ...v, [key]: value }));
+  }
+
+  async function onCover(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setUploading(true);
+    try {
+      set("cover_image_url", await uploadBlogImage(file));
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "A feltöltés nem sikerült.");
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -98,21 +117,46 @@ export function PostEditor({ initial }: { initial: PostValues }) {
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="cover">Borítókép URL</Label>
-        <Input
-          id="cover"
-          value={values.cover_image_url}
-          onChange={(e) => set("cover_image_url", e.target.value)}
-        />
+        <Label>Borítókép</Label>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <div className="aspect-[16/9] w-full overflow-hidden rounded-lg border border-dashed border-border bg-secondary sm:w-64">
+            {values.cover_image_url ? (
+              <img src={values.cover_image_url} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
+                Nincs borítókép
+              </div>
+            )}
+          </div>
+          <div className="flex flex-1 flex-col gap-2">
+            <div className="flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={uploading}
+                onClick={() => coverRef.current?.click()}
+              >
+                <ImagePlus className="mr-2 h-4 w-4" />
+                {uploading ? "Feltöltés…" : "Kép feltöltése"}
+              </Button>
+              {values.cover_image_url && (
+                <Button type="button" variant="ghost" onClick={() => set("cover_image_url", "")}>
+                  Eltávolítás
+                </Button>
+              )}
+            </div>
+            <input ref={coverRef} type="file" accept="image/*" hidden onChange={onCover} />
+            <Input
+              placeholder="…vagy illesszen be egy kép URL-t"
+              value={values.cover_image_url}
+              onChange={(e) => set("cover_image_url", e.target.value)}
+            />
+          </div>
+        </div>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="content">Tartalom</Label>
-        <Textarea
-          id="content"
-          rows={16}
-          value={values.content}
-          onChange={(e) => set("content", e.target.value)}
-        />
+        <Label>Tartalom</Label>
+        <RichEditor value={values.content} onChange={(html) => set("content", html)} />
       </div>
       <div className="flex flex-wrap items-center gap-6">
         <label className="flex items-center gap-2 text-sm">
