@@ -203,17 +203,7 @@ function Home() {
         ) : (
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {posts.slice(0, 3).map((post) => (
-              <Link
-                key={post.id}
-                to="/szakcikkek/$slug"
-                params={{ slug: post.slug }}
-                className="rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-md"
-              >
-                <h3 className="text-lg font-semibold text-primary">{post.title}</h3>
-                {post.excerpt && (
-                  <p className="mt-3 text-sm text-muted-foreground">{post.excerpt}</p>
-                )}
-              </Link>
+              <PostCard key={post.id} post={post} />
             ))}
           </div>
         )}

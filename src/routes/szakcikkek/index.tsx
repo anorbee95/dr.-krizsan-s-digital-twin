@@ -1,7 +1,8 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
 import { PageHeading, PageShell } from "@/components/site/PageShell";
+import { PostCard } from "@/components/site/PostCard";
 import { listPublishedPosts } from "@/lib/blog.functions";
 
 const postsQuery = queryOptions({
@@ -47,36 +48,9 @@ function Posts() {
               Jelenleg nincs megjelent szakcikk. Hamarosan új írásokkal jelentkezem.
             </p>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2">
-              {posts.map((post) => (
-                <Link
-                  key={post.id}
-                  to="/szakcikkek/$slug"
-                  params={{ slug: post.slug }}
-                  className="overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-md"
-                >
-                  {post.cover_image_url ? (
-                    <img
-                      src={post.cover_image_url}
-                      alt={post.title}
-                      className="h-48 w-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="h-48 w-full bg-secondary" />
-                  )}
-                  <div className="p-6">
-                    <h2 className="text-lg font-semibold text-primary">{post.title}</h2>
-                    {post.published_at && (
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {new Date(post.published_at).toLocaleDateString("hu-HU")}
-                      </p>
-                    )}
-                    {post.excerpt && (
-                      <p className="mt-3 text-sm text-muted-foreground">{post.excerpt}</p>
-                    )}
-                  </div>
-                </Link>
+            <div className="grid gap-8 md:grid-cols-2">
+              {posts.map((post, i) => (
+                <PostCard key={post.id} post={post} featured={i === 0 && posts.length > 2} />
               ))}
             </div>
           )}
