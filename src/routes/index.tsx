@@ -3,6 +3,7 @@ import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { ArrowRight, Check } from "lucide-react";
 
 import { ContactForm } from "@/components/site/ContactForm";
+import { PostCard } from "@/components/site/PostCard";
 import { PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 import { HOME_INTRO, PRACTICE_AREAS, SITE } from "@/content/site";
