@@ -1,7 +1,20 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
 import { PageShell } from "@/components/site/PageShell";
+import { SITE } from "@/content/site";
 import { getPublishedPost } from "@/lib/blog.functions";
+import DisclaimerImage from "../../assets/krizsan.avif";
+
+const ARTICLE_DISCLAIMER =
+  "Jelen szakmai cikk csupán tájékoztató jellegű, amely nem minősül jogi tanácsadásnak. Kérem mindig vegye figyelembe a megjelenési dátumot, mivel a jogszabály változhat, és a cikkben szereplő információ idővel elavulhat. Naprakész jogi tanácsért konzultáljon velem az alábbi elérhetőségeken:";
+
+function toHtml(value: string) {
+  if (/<\/?[a-z][\s\S]*>/i.test(value)) return value;
+  return value
+    .split(/\n{2,}/)
+    .map((p) => `<p>${p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
 
 export const Route = createFileRoute("/szakcikkek/$slug")({
   loader: async ({ params }) => {
@@ -70,9 +83,18 @@ function Post() {
             className="mt-8 w-full rounded-xl object-cover"
           />
         )}
-        <div className="mt-8 space-y-4 whitespace-pre-wrap text-muted-foreground">
-          {post.content}
-        </div>
+        <div
+          className="article-content mt-10"
+          dangerouslySetInnerHTML={{ __html: toHtml(post.content ?? "") }}
+        />
+        <aside className="mt-16 rounded-2xl border border-border bg-secondary p-6 sm:p-8">
+          <p className="text-sm italic leading-relaxed text-muted-foreground">{ARTICLE_DISCLAIMER}</p>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-primary">
+            <a href={`mailto:${SITE.email}`} className="hover:text-accent">{SITE.email}</a>
+            <a href={SITE.phoneHref} className="hover:text-accent">{SITE.phone}</a>
+          </div>
+          <img src={DisclaimerImage} alt="dr. Krizsán Zoltán ügyvéd" className="mt-6 w-full rounded-xl object-cover" />
+        </aside>
       </article>
     </PageShell>
   );

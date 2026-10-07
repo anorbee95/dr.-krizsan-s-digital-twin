@@ -86,7 +86,7 @@ function Toolbar({ editor }: { editor: Editor }) {
   }
 
   function setLink() {
-    const prev = editor.getAttributes("link").href as string | undefined;
+    const prev = editor.getAttributes("link")["href"] as string | undefined;
     const url = window.prompt("Link címe (üresen hagyva eltávolítja):", prev ?? "https://");
     if (url === null) return;
     if (url === "") editor.chain().focus().unsetLink().run();
