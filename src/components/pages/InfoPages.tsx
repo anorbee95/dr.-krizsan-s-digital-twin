@@ -195,10 +195,22 @@ export function PostsPage({ posts }: { posts: Post[] }) {
 
 export function PrivacyPage() {
   const t = useT();
+  const locale = useLocale();
+  const notice =
+    locale === "en"
+      ? "The English translation of this privacy policy is being prepared. In the meantime, the Hungarian text below is authoritative."
+      : locale === "de"
+        ? "Die deutsche Übersetzung dieser Datenschutzerklärung wird vorbereitet. In der Zwischenzeit ist der nachstehende ungarische Text maßgeblich."
+        : null;
   return (
     <PageShell>
       <PageHeading title={t.footer.privacy} />
       <div className="mx-auto max-w-3xl space-y-4 px-4 py-20 text-sm leading-relaxed text-muted-foreground">
+        {notice && (
+          <p className="rounded-xl border border-border bg-secondary p-4 text-xs text-foreground">
+            {notice}
+          </p>
+        )}
         {t.privacy.paragraphs.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
