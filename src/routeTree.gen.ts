@@ -10,12 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LangRouteRouteImport } from './routes/$lang/route'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AdatkezelesiSzabalyzatRouteImport } from './routes/adatkezelesi-szabalyzat'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BemutatkozasRouteImport } from './routes/bemutatkozas'
 import { Route as KapcsolatRouteImport } from './routes/kapcsolat'
 import { Route as SzakteruletekRouteImport } from './routes/szakteruletek'
+import { Route as LangIndexRouteImport } from './routes/$lang/index'
+import { Route as LangAdatkezelesiSzabalyzatRouteImport } from './routes/$lang/adatkezelesi-szabalyzat'
+import { Route as LangBemutatkozasRouteImport } from './routes/$lang/bemutatkozas'
+import { Route as LangKapcsolatRouteImport } from './routes/$lang/kapcsolat'
+import { Route as LangSzakcikkekRouteImport } from './routes/$lang/szakcikkek'
+import { Route as LangSzakteruletekRouteImport } from './routes/$lang/szakteruletek'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as SzakcikkekIndexRouteImport } from './routes/szakcikkek/index'
 import { Route as SzakcikkekSlugRouteImport } from './routes/szakcikkek/$slug'
@@ -28,6 +35,11 @@ import { Route as ApiPublicBlogImageSplatRouteImport } from './routes/api/public
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangRouteRoute = LangRouteRouteImport.update({
+  id: '/$lang',
+  path: '/$lang',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -58,6 +70,37 @@ const SzakteruletekRoute = SzakteruletekRouteImport.update({
   id: '/szakteruletek',
   path: '/szakteruletek',
   getParentRoute: () => rootRouteImport,
+} as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangRouteRoute,
+} as any)
+const LangAdatkezelesiSzabalyzatRoute =
+  LangAdatkezelesiSzabalyzatRouteImport.update({
+    id: '/adatkezelesi-szabalyzat',
+    path: '/adatkezelesi-szabalyzat',
+    getParentRoute: () => LangRouteRoute,
+  } as any)
+const LangBemutatkozasRoute = LangBemutatkozasRouteImport.update({
+  id: '/bemutatkozas',
+  path: '/bemutatkozas',
+  getParentRoute: () => LangRouteRoute,
+} as any)
+const LangKapcsolatRoute = LangKapcsolatRouteImport.update({
+  id: '/kapcsolat',
+  path: '/kapcsolat',
+  getParentRoute: () => LangRouteRoute,
+} as any)
+const LangSzakcikkekRoute = LangSzakcikkekRouteImport.update({
+  id: '/szakcikkek',
+  path: '/szakcikkek',
+  getParentRoute: () => LangRouteRoute,
+} as any)
+const LangSzakteruletekRoute = LangSzakteruletekRouteImport.update({
+  id: '/szakteruletek',
+  path: '/szakteruletek',
+  getParentRoute: () => LangRouteRoute,
 } as any)
 const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   id: '/admin',
@@ -105,13 +148,20 @@ const ApiPublicBlogImageSplatRoute = ApiPublicBlogImageSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteRouteWithChildren
   '/adatkezelesi-szabalyzat': typeof AdatkezelesiSzabalyzatRoute
   '/auth': typeof AuthRoute
   '/bemutatkozas': typeof BemutatkozasRoute
   '/kapcsolat': typeof KapcsolatRoute
   '/szakteruletek': typeof SzakteruletekRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/$lang/adatkezelesi-szabalyzat': typeof LangAdatkezelesiSzabalyzatRoute
+  '/$lang/bemutatkozas': typeof LangBemutatkozasRoute
+  '/$lang/kapcsolat': typeof LangKapcsolatRoute
+  '/$lang/szakcikkek': typeof LangSzakcikkekRoute
+  '/$lang/szakteruletek': typeof LangSzakteruletekRoute
   '/szakcikkek/$slug': typeof SzakcikkekSlugRoute
+  '/$lang/': typeof LangIndexRoute
   '/szakcikkek/': typeof SzakcikkekIndexRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/szakcikkek/$id': typeof AuthenticatedAdminSzakcikkekIdRoute
@@ -126,7 +176,13 @@ export interface FileRoutesByTo {
   '/bemutatkozas': typeof BemutatkozasRoute
   '/kapcsolat': typeof KapcsolatRoute
   '/szakteruletek': typeof SzakteruletekRoute
+  '/$lang/adatkezelesi-szabalyzat': typeof LangAdatkezelesiSzabalyzatRoute
+  '/$lang/bemutatkozas': typeof LangBemutatkozasRoute
+  '/$lang/kapcsolat': typeof LangKapcsolatRoute
+  '/$lang/szakcikkek': typeof LangSzakcikkekRoute
+  '/$lang/szakteruletek': typeof LangSzakteruletekRoute
   '/szakcikkek/$slug': typeof SzakcikkekSlugRoute
+  '/$lang': typeof LangIndexRoute
   '/szakcikkek': typeof SzakcikkekIndexRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/szakcikkek/$id': typeof AuthenticatedAdminSzakcikkekIdRoute
@@ -137,6 +193,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteRouteWithChildren
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/adatkezelesi-szabalyzat': typeof AdatkezelesiSzabalyzatRoute
   '/auth': typeof AuthRoute
@@ -144,7 +201,13 @@ export interface FileRoutesById {
   '/kapcsolat': typeof KapcsolatRoute
   '/szakteruletek': typeof SzakteruletekRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/$lang/adatkezelesi-szabalyzat': typeof LangAdatkezelesiSzabalyzatRoute
+  '/$lang/bemutatkozas': typeof LangBemutatkozasRoute
+  '/$lang/kapcsolat': typeof LangKapcsolatRoute
+  '/$lang/szakcikkek': typeof LangSzakcikkekRoute
+  '/$lang/szakteruletek': typeof LangSzakteruletekRoute
   '/szakcikkek/$slug': typeof SzakcikkekSlugRoute
+  '/$lang/': typeof LangIndexRoute
   '/szakcikkek/': typeof SzakcikkekIndexRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/szakcikkek/$id': typeof AuthenticatedAdminSzakcikkekIdRoute
@@ -156,13 +219,20 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$lang'
     | '/adatkezelesi-szabalyzat'
     | '/auth'
     | '/bemutatkozas'
     | '/kapcsolat'
     | '/szakteruletek'
     | '/admin'
+    | '/$lang/adatkezelesi-szabalyzat'
+    | '/$lang/bemutatkozas'
+    | '/$lang/kapcsolat'
+    | '/$lang/szakcikkek'
+    | '/$lang/szakteruletek'
     | '/szakcikkek/$slug'
+    | '/$lang/'
     | '/szakcikkek/'
     | '/admin/'
     | '/admin/szakcikkek/$id'
@@ -177,7 +247,13 @@ export interface FileRouteTypes {
     | '/bemutatkozas'
     | '/kapcsolat'
     | '/szakteruletek'
+    | '/$lang/adatkezelesi-szabalyzat'
+    | '/$lang/bemutatkozas'
+    | '/$lang/kapcsolat'
+    | '/$lang/szakcikkek'
+    | '/$lang/szakteruletek'
     | '/szakcikkek/$slug'
+    | '/$lang'
     | '/szakcikkek'
     | '/admin'
     | '/admin/szakcikkek/$id'
@@ -187,6 +263,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$lang'
     | '/_authenticated'
     | '/adatkezelesi-szabalyzat'
     | '/auth'
@@ -194,7 +271,13 @@ export interface FileRouteTypes {
     | '/kapcsolat'
     | '/szakteruletek'
     | '/_authenticated/admin'
+    | '/$lang/adatkezelesi-szabalyzat'
+    | '/$lang/bemutatkozas'
+    | '/$lang/kapcsolat'
+    | '/$lang/szakcikkek'
+    | '/$lang/szakteruletek'
     | '/szakcikkek/$slug'
+    | '/$lang/'
     | '/szakcikkek/'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/szakcikkek/$id'
@@ -205,6 +288,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LangRouteRoute: typeof LangRouteRouteWithChildren
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AdatkezelesiSzabalyzatRoute: typeof AdatkezelesiSzabalyzatRoute
   AuthRoute: typeof AuthRoute
@@ -223,6 +307,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang': {
+      id: '/$lang'
+      path: '/$lang'
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -266,6 +357,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/szakteruletek'
       preLoaderRoute: typeof SzakteruletekRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
+    '/$lang/adatkezelesi-szabalyzat': {
+      id: '/$lang/adatkezelesi-szabalyzat'
+      path: '/adatkezelesi-szabalyzat'
+      fullPath: '/$lang/adatkezelesi-szabalyzat'
+      preLoaderRoute: typeof LangAdatkezelesiSzabalyzatRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
+    '/$lang/bemutatkozas': {
+      id: '/$lang/bemutatkozas'
+      path: '/bemutatkozas'
+      fullPath: '/$lang/bemutatkozas'
+      preLoaderRoute: typeof LangBemutatkozasRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
+    '/$lang/kapcsolat': {
+      id: '/$lang/kapcsolat'
+      path: '/kapcsolat'
+      fullPath: '/$lang/kapcsolat'
+      preLoaderRoute: typeof LangKapcsolatRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
+    '/$lang/szakcikkek': {
+      id: '/$lang/szakcikkek'
+      path: '/szakcikkek'
+      fullPath: '/$lang/szakcikkek'
+      preLoaderRoute: typeof LangSzakcikkekRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
+    '/$lang/szakteruletek': {
+      id: '/$lang/szakteruletek'
+      path: '/szakteruletek'
+      fullPath: '/$lang/szakteruletek'
+      preLoaderRoute: typeof LangSzakteruletekRouteImport
+      parentRoute: typeof LangRouteRoute
     }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
@@ -326,6 +459,28 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface LangRouteRouteChildren {
+  LangAdatkezelesiSzabalyzatRoute: typeof LangAdatkezelesiSzabalyzatRoute
+  LangBemutatkozasRoute: typeof LangBemutatkozasRoute
+  LangKapcsolatRoute: typeof LangKapcsolatRoute
+  LangSzakcikkekRoute: typeof LangSzakcikkekRoute
+  LangSzakteruletekRoute: typeof LangSzakteruletekRoute
+  LangIndexRoute: typeof LangIndexRoute
+}
+
+const LangRouteRouteChildren: LangRouteRouteChildren = {
+  LangAdatkezelesiSzabalyzatRoute: LangAdatkezelesiSzabalyzatRoute,
+  LangBemutatkozasRoute: LangBemutatkozasRoute,
+  LangKapcsolatRoute: LangKapcsolatRoute,
+  LangSzakcikkekRoute: LangSzakcikkekRoute,
+  LangSzakteruletekRoute: LangSzakteruletekRoute,
+  LangIndexRoute: LangIndexRoute,
+}
+
+const LangRouteRouteWithChildren = LangRouteRoute._addFileChildren(
+  LangRouteRouteChildren,
+)
+
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminSzakcikkekIdRoute: typeof AuthenticatedAdminSzakcikkekIdRoute
@@ -360,6 +515,7 @@ const AuthenticatedRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LangRouteRoute: LangRouteRouteWithChildren,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AdatkezelesiSzabalyzatRoute: AdatkezelesiSzabalyzatRoute,
   AuthRoute: AuthRoute,
