@@ -1,18 +1,17 @@
-import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 
-import { DISCLAIMER, SITE } from "@/content/site";
+import { SITE } from "@/content/site";
+import { useT } from "@/i18n";
+import { LocalizedLink } from "@/i18n/LocalizedLink";
 
 export function Footer() {
+  const t = useT();
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-14">
-        <p className="text-xs leading-relaxed text-primary-foreground/70">{DISCLAIMER}</p>
+        <p className="text-xs leading-relaxed text-primary-foreground/70">{t.footer.disclaimer}</p>
         <p className="text-xs leading-relaxed text-primary-foreground/70">
-          Ezt a honlapot a Budapesti Ügyvédi Kamarába bejegyzett, {SITE.kasz} Kamarai Azonosító Szám
-          (KASZ) alatt nyilvántartott dr. Krizsán Zoltán egyéni ügyvéd tartja fenn az ügyvédekre
-          vonatkozó jogszabályok és belső szabályzatok szerint, amelyek az ügyféljogokra vonatkozó
-          tájékoztatással együtt a{" "}
+          {t.footer.chamberBefore.replace("{kasz}", SITE.kasz)}{" "}
           <a
             href="https://www.magyarugyvedikamara.hu"
             className="text-accent underline"
@@ -20,8 +19,9 @@ export function Footer() {
             rel="noreferrer"
           >
             www.magyarugyvedikamara.hu
-          </a>{" "}
-          honlapon elérhetők.
+          </a>
+          {t.footer.chamberAfter.startsWith(".") ? "" : " "}
+          {t.footer.chamberAfter}
         </p>
 
         <div className="flex flex-col md:grid gap-6 border-t border-primary-foreground/15 pt-8 text-sm md:grid-cols-3">
@@ -44,12 +44,12 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/70 sm:flex-row sm:items-center sm:justify-between">
-          <Link to="/adatkezelesi-szabalyzat" className="text-accent hover:underline">
-            Adatkezelési szabályzat
-          </Link>
-          <span>Személyes konzultáció előre egyeztetett időpont alapján.</span>
+          <LocalizedLink to="/adatkezelesi-szabalyzat" className="text-accent hover:underline">
+            {t.footer.privacy}
+          </LocalizedLink>
+          <span>{t.footer.consultation}</span>
           <span>
-            {new Date().getFullYear()} © dr. Krizsán Zoltán ügyvéd. Minden jog fenntartva!
+            {new Date().getFullYear()} {t.footer.rights}
           </span>
         </div>
       </div>
