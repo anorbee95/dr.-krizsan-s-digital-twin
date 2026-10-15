@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useT } from "@/i18n";
 import { ArrowRight, CalendarDays, Clock, Scale } from "lucide-react";
 
 type CardPost = {
@@ -18,6 +19,7 @@ function readingTime(html?: string | null) {
 }
 
 export function PostCard({ post, featured = false }: { post: CardPost; featured?: boolean }) {
+  const t = useT();
   const minutes = readingTime(post.content);
   return (
     <Link
@@ -40,7 +42,7 @@ export function PostCard({ post, featured = false }: { post: CardPost; featured?
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
         <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-foreground">
-          Szakcikk
+          {t.posts.badge}
         </span>
       </div>
       <div className={`flex flex-1 flex-col p-6 ${featured ? "md:p-8" : ""}`}>
@@ -48,13 +50,13 @@ export function PostCard({ post, featured = false }: { post: CardPost; featured?
           {post.published_at && (
             <span className="flex items-center gap-1.5">
               <CalendarDays className="h-3.5 w-3.5" />
-              {new Date(post.published_at).toLocaleDateString("hu-HU", { year: "numeric", month: "long", day: "numeric" })}
+              {new Date(post.published_at).toLocaleDateString(t.dateLocale, { year: "numeric", month: "long", day: "numeric" })}
             </span>
           )}
           {minutes && (
             <span className="flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5" />
-              {minutes} perc olvasás
+              {minutes} {t.posts.minutes}
             </span>
           )}
         </div>
@@ -65,7 +67,7 @@ export function PostCard({ post, featured = false }: { post: CardPost; featured?
           <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
         )}
         <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-accent">
-          Tovább olvasom
+          {t.posts.readMore}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </span>
       </div>
