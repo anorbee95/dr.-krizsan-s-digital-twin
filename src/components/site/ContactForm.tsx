@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { SITE, SOURCE_OPTIONS } from "@/content/site";
+import { SITE } from "@/content/site";
+import { useT } from "@/i18n";
 import { contactSchema, submitContact } from "@/lib/contact.functions";
 
 const EMPTY = { name: "", email: "", phone: "", source: "", message: "" };
 
 export function ContactForm() {
+  const t = useT();
   const send = useServerFn(submitContact);
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -27,7 +29,11 @@ export function ContactForm() {
     const parsed = contactSchema.safeParse(values);
     if (!parsed.success) {
       const next: Record<string, string> = {};
-      for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message;
+      for (const issue of parsed.error.issues) {
+        const field = String(issue.path[0]);
+        const map: Record<string, string> = { name: t.form.errName, email: t.form.errEmail, phone: t.form.errPhone, message: t.form.errMessage };
+        next[field] = map[field] ?? issue.message;
+      }
       setErrors(next);
       return;
     }
@@ -38,12 +44,12 @@ export function ContactForm() {
       if (result.ok) {
         setDone(true);
         setValues(EMPTY);
-        toast.success("Köszönöm a megkeresést! Hamarosan válaszolok.");
+        toast.success(t.form.successToast);
       } else {
         toast.error(result.error);
       }
     } catch {
-      toast.error("A beküldés nem sikerült. Kérem próbálja újra később.");
+      toast.error(t.form.failToast);
     } finally {
       setPending(false);
     }
@@ -52,16 +58,17 @@ export function ContactForm() {
   if (done) {
     return (
       <div className="rounded-xl border border-border bg-card p-8 text-center">
-        <h3 className="text-xl font-semibold text-primary">Köszönöm a megkeresését!</h3>
+        <h3 className="text-xl font-semibold text-primary">{t.form.doneTitle}</h3>
         <p className="mt-3 text-sm text-muted-foreground">
-          Üzenetét megkaptam, rövid időn belül felveszem Önnel a kapcsolatot. Sürgős esetben hívjon a{" "}
+          {t.form.doneBefore}{" "}
           <a href={SITE.phoneHref} className="text-primary underline">
             {SITE.phone}
-          </a>{" "}
-          számon.
+          </a>
+          {t.form.doneAfter.startsWith(".") ? "" : " "}
+          {t.form.doneAfter}
         </p>
         <Button variant="outline" className="mt-6" onClick={() => setDone(false)}>
-          Új üzenet írása
+          {t.form.again}
         </Button>
       </div>
     );
@@ -71,12 +78,12 @@ export function ContactForm() {
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="name">Név *</Label>
+          <Label htmlFor="name">{t.form.name}</Label>
           <Input id="name" value={values.name} onChange={(e) => set("name", e.target.value)} />
           {errors["name"] && <p className="text-xs text-destructive">{errors["name"]}</p>}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="email">Email cím *</Label>
+          <Label htmlFor="email">{t.form.email}</Label>
           <Input
             id="email"
             type="email"
@@ -89,20 +96,20 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="phone">Telefonszám *</Label>
+          <Label htmlFor="phone">{t.form.phone}</Label>
           <Input id="phone" value={values.phone} onChange={(e) => set("phone", e.target.value)} />
           {errors["phone"] && <p className="text-xs text-destructive">{errors["phone"]}</p>}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="source">Honnan hallhatott rólam?</Label>
+          <Label htmlFor="source">{t.form.source}</Label>
           <select
             id="source"
             value={values.source}
             onChange={(e) => set("source", e.target.value)}
             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           >
-            <option value="">Kérem válasszon…</option>
-            {SOURCE_OPTIONS.map((option) => (
+            <option value="">{t.form.choose}</option>
+            {t.form.sources.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -112,7 +119,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="message">Jogi kérdés összefoglalása *</Label>
+        <Label htmlFor="message">{t.form.message}</Label>
         <Textarea
           id="message"
           rows={6}
@@ -123,11 +130,11 @@ export function ContactForm() {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Az űrlap elküldésével hozzájárul adatai kezeléséhez az adatkezelési szabályzat szerint.
+        {t.form.consent}
       </p>
 
       <Button type="submit" disabled={pending} className="w-full sm:w-auto">
-        {pending ? "Küldés folyamatban…" : "Üzenet küldése"}
+        {pending ? t.form.sending : t.form.submit}
       </Button>
     </form>
   );
