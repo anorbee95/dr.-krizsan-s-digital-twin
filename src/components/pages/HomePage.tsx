@@ -125,7 +125,7 @@ export function HomePage({ posts }: { posts: Post[] }) {
       <section className="mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl font-semibold text-accent">{t.home.postsTitle}</h2>
         {locale !== "hu" && posts.length > 0 && (
-          <p className="mt-3 text-sm text-muted-foreground/70">{t.posts.onlyHungarian}</p>
+          <p className="mt-3 text-sm text-primary-foreground/80">{t.posts.onlyHungarian}</p>
         )}
         {posts.length === 0 ? (
           <p className="mt-4 text-muted-foreground">{t.home.postsEmpty}</p>
