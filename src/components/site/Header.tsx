@@ -40,9 +40,9 @@ function FlagEN() {
 function FlagDE() {
   return (
     <svg viewBox="0 0 24 16" className="h-4 w-6 rounded-[2px]" aria-hidden="true">
-      <rect width="24" height="16" fill="#FFCE00" />
-      <rect width="24" height="16" fill="#000" clipPath="inset(0 0 66.67% 0)" />
-      <rect width="24" height="16" y="5.333" fill="#DD0000" clipPath="inset(0 0 33.34% 0)" />
+      <rect width="24" height="5.334" y="0" fill="#000" />
+      <rect width="24" height="5.333" y="5.334" fill="#DD0000" />
+      <rect width="24" height="5.333" y="10.667" fill="#FFCE00" />
     </svg>
   );
 }
