@@ -33,7 +33,7 @@ export function LocalizedLink({
     <Link
       // Locale-prefixed paths are built dynamically; all of them exist as route files.
       to={href as "/"}
-      hash={hash}
+      {...(hash ? { hash } : {})}
       className={className}
       onClick={onClick}
       activeOptions={{ exact: exact ?? to === "/" }}
