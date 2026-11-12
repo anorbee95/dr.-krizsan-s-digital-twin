@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactElement } from "react";
 import Logo from "../../assets/logo.avif";
 
 import { SITE } from "@/content/site";
@@ -47,7 +47,7 @@ function FlagDE() {
   );
 }
 
-const LOCALE_FLAGS: Record<(typeof LOCALES)[number], () => React.ReactElement> = {
+const LOCALE_FLAGS: Record<(typeof LOCALES)[number], () => ReactElement> = {
   hu: FlagHU,
   en: FlagEN,
   de: FlagDE,
