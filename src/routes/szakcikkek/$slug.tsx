@@ -3,7 +3,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { SITE } from "@/content/site";
 import { getPublishedPost } from "@/lib/blog.functions";
-import DisclaimerImage from "../../assets/krizsan.avif";
+import DisclaimerImageAsset from "../../assets/blog-footer.avif.asset.json";
 
 const ARTICLE_DISCLAIMER =
   "Jelen szakmai cikk csupán tájékoztató jellegű, amely nem minősül jogi tanácsadásnak. Kérem mindig vegye figyelembe a megjelenési dátumot, mivel a jogszabály változhat, és a cikkben szereplő információ idővel elavulhat. Naprakész jogi tanácsért konzultáljon velem az alábbi elérhetőségeken:";
@@ -105,7 +105,7 @@ function Post() {
             <a href={`mailto:${SITE.email}`} className="hover:text-accent">{SITE.email}</a>
             <a href={SITE.phoneHref} className="hover:text-accent">{SITE.phone}</a>
           </div>
-          <img src={DisclaimerImage} alt="dr. Krizsán Zoltán ügyvéd" className="mt-6 w-full rounded-xl object-cover" />
+          <img src={DisclaimerImageAsset.url} alt="dr. Krizsán Zoltán ügyvéd" className="mt-6 w-full rounded-xl object-cover" />
         </aside>
       </article>
       </div>
