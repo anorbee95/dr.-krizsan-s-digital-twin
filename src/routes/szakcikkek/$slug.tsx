@@ -65,17 +65,29 @@ function Post() {
   const post = Route.useLoaderData();
 
   return (
-    <PageShell plain>
+    <PageShell>
+      <section
+        className="relative overflow-hidden py-16 text-primary-foreground"
+        style={{
+          backgroundImage: "linear-gradient(rgba(21, 58, 132, 0.28), rgba(21, 58, 132, 0.28))",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="mx-auto max-w-3xl px-4">
+          <Link to="/szakcikkek" className="text-sm text-primary-foreground/80 hover:underline">
+            ← Vissza a szakcikkekhez
+          </Link>
+          <h1 className="mt-6 text-3xl font-semibold text-accent sm:text-4xl">{post.title}</h1>
+          {post.published_at && (
+            <p className="mt-2 text-sm text-primary-foreground/80">
+              {new Date(post.published_at).toLocaleDateString("hu-HU")}
+            </p>
+          )}
+        </div>
+      </section>
+      <div className="bg-background">
       <article className="mx-auto max-w-3xl px-4 py-20">
-        <Link to="/szakcikkek" className="text-sm text-muted-foreground hover:underline">
-          ← Vissza a szakcikkekhez
-        </Link>
-        <h1 className="mt-6 text-3xl font-semibold text-primary sm:text-4xl">{post.title}</h1>
-        {post.published_at && (
-          <p className="mt-2 text-sm text-muted-foreground">
-            {new Date(post.published_at).toLocaleDateString("hu-HU")}
-          </p>
-        )}
         {post.cover_image_url && (
           <img
             src={post.cover_image_url}
@@ -96,6 +108,7 @@ function Post() {
           <img src={DisclaimerImage} alt="dr. Krizsán Zoltán ügyvéd" className="mt-6 w-full rounded-xl object-cover" />
         </aside>
       </article>
+      </div>
     </PageShell>
   );
 }
