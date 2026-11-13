@@ -86,7 +86,8 @@ function Post() {
           )}
         </div>
       </section>
-      <article className="mx-auto max-w-3xl bg-background px-4 py-20">
+      <div className="bg-background">
+      <article className="mx-auto max-w-3xl px-4 py-20">
         {post.cover_image_url && (
           <img
             src={post.cover_image_url}
