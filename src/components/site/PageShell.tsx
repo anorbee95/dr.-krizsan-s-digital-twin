@@ -5,16 +5,20 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { WhatsAppBubble } from "./WhatsAppBubble";
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, plain = false }: { children: ReactNode; plain?: boolean }) {
   return (
     <div
       className="relative flex min-h-screen flex-col bg-background"
-      style={{
-        backgroundImage: `linear-gradient(rgba(21, 58, 132, 0.32), rgba(21, 58, 132, 0.32)), url(${BG})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }}
+      style={
+        plain
+          ? undefined
+          : {
+              backgroundImage: `linear-gradient(rgba(21, 58, 132, 0.32), rgba(21, 58, 132, 0.32)), url(${BG})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundAttachment: "fixed",
+            }
+      }
     >
       <Header />
       <main className="relative z-10 flex-1">{children}</main>
