@@ -40,7 +40,7 @@ export const Route = createFileRoute("/szakcikkek/$slug")({
   }),
   component: Post,
   errorComponent: () => (
-    <PageShell>
+    <PageShell plain>
       <div className="mx-auto max-w-3xl px-4 py-24 text-center">
         <h1 className="text-2xl font-semibold text-primary">A cikk nem tölthető be</h1>
         <Link to="/szakcikkek" className="mt-4 inline-block text-accent underline">
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/szakcikkek/$slug")({
     </PageShell>
   ),
   notFoundComponent: () => (
-    <PageShell>
+    <PageShell plain>
       <div className="mx-auto max-w-3xl px-4 py-24 text-center">
         <h1 className="text-2xl font-semibold text-primary">Nincs ilyen szakcikk</h1>
         <Link to="/szakcikkek" className="mt-4 inline-block text-accent underline">
@@ -65,7 +65,7 @@ function Post() {
   const post = Route.useLoaderData();
 
   return (
-    <PageShell>
+    <PageShell plain>
       <article className="mx-auto max-w-3xl px-4 py-20">
         <Link to="/szakcikkek" className="text-sm text-muted-foreground hover:underline">
           ← Vissza a szakcikkekhez
