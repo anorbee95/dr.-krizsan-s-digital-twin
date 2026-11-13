@@ -108,6 +108,7 @@ function Post() {
           <img src={DisclaimerImage} alt="dr. Krizsán Zoltán ügyvéd" className="mt-6 w-full rounded-xl object-cover" />
         </aside>
       </article>
+      </div>
     </PageShell>
   );
 }
