@@ -3,7 +3,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { SITE } from "@/content/site";
 import { getPublishedPost } from "@/lib/blog.functions";
-import DisclaimerImage from "../../assets/krizsan.avif";
+import DisclaimerImageAsset from "../../assets/blog-footer.avif.asset.json";
 
 const ARTICLE_DISCLAIMER =
   "Jelen szakmai cikk csupán tájékoztató jellegű, amely nem minősül jogi tanácsadásnak. Kérem mindig vegye figyelembe a megjelenési dátumot, mivel a jogszabály változhat, és a cikkben szereplő információ idővel elavulhat. Naprakész jogi tanácsért konzultáljon velem az alábbi elérhetőségeken:";
