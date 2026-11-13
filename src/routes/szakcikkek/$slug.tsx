@@ -105,7 +105,7 @@ function Post() {
             <a href={`mailto:${SITE.email}`} className="hover:text-accent">{SITE.email}</a>
             <a href={SITE.phoneHref} className="hover:text-accent">{SITE.phone}</a>
           </div>
-          <img src={DisclaimerImage} alt="dr. Krizsán Zoltán ügyvéd" className="mt-6 w-full rounded-xl object-cover" />
+          <img src={DisclaimerImageAsset.url} alt="dr. Krizsán Zoltán ügyvéd" className="mt-6 w-full rounded-xl object-cover" />
         </aside>
       </article>
       </div>
