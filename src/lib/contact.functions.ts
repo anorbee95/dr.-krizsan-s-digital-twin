@@ -18,6 +18,19 @@ export type ContactInput = z.infer<typeof contactSchema>;
 export const submitContact = createServerFn({ method: "POST" })
   .inputValidator((input: ContactInput) => contactSchema.parse(input))
   .handler(async ({ data }) => {
+    const missingConfig = [
+      ...(!process.env["SUPABASE_URL"] ? ["SUPABASE_URL"] : []),
+      ...(!process.env["SUPABASE_SERVICE_ROLE_KEY"] ? ["SUPABASE_SERVICE_ROLE_KEY"] : []),
+    ];
+
+    if (missingConfig.length > 0) {
+      console.error("submitContact configuration missing", missingConfig.join(", "));
+      return {
+        ok: false as const,
+        error: "server_config" as const,
+      };
+    }
+
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
@@ -48,12 +61,14 @@ export const submitContact = createServerFn({ method: "POST" })
       return { ok: false as const, error: "A beküldés nem sikerült. Kérem próbálja újra." };
     }
 
+    let emailSent = true;
     try {
       const { notifyContact } = await import("./contact-mailer.server");
       await notifyContact({ ...data, id: row.id });
     } catch (mailError) {
       console.error("submitContact email", mailError);
+      emailSent = false;
     }
 
-    return { ok: true as const };
+    return { ok: true as const, emailSent };
   });

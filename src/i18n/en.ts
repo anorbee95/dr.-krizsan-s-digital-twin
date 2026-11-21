@@ -341,6 +341,10 @@ export const en: Dict = {
     errPhone: "Please enter your phone number",
     errMessage: "Please briefly summarise your legal question (at least 10 characters)",
     successToast: "Thank you for your enquiry! I will reply shortly.",
+    emailWarning:
+      "Your message was saved, but the email notification could not be sent. Please call for urgent matters.",
+    serverConfigError:
+      "We could not submit your message due to a technical issue. Please try again later.",
     failToast: "Sending failed. Please try again later.",
     doneTitle: "Thank you for your enquiry!",
     doneBefore: "I have received your message and will contact you shortly. In urgent cases, please call",

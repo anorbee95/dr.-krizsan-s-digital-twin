@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ImagePlus } from "lucide-react";
+import { CalendarDays, Eye, EyeOff, ImagePlus, Save } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -8,6 +8,7 @@ import { RichEditor } from "@/components/site/RichEditor";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { savePost } from "@/lib/admin.functions";
 import { uploadBlogImage } from "@/lib/upload-image";
@@ -111,46 +112,68 @@ export function PostEditor({ initial }: { initial: PostValues }) {
         <Label htmlFor="excerpt">Rövid összefoglaló</Label>
         <Textarea
           id="excerpt"
-          rows={2}
+          rows={4}
           value={values.excerpt}
           onChange={(e) => set("excerpt", e.target.value)}
         />
       </div>
       <div className="space-y-2">
-        <Label>Borítókép</Label>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-          <div className="aspect-[16/9] w-full overflow-hidden rounded-lg border border-dashed border-border bg-secondary sm:w-64">
+        <div>
+          <Label>Borítókép</Label>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Töltsön fel egy képet, vagy adjon meg egy közvetlen kép-URL-t.
+          </p>
+        </div>
+        <div className="grid gap-5 rounded-xl border border-border bg-secondary/40 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-center">
+          <div className="aspect-[16/9] w-full overflow-hidden rounded-lg border border-border bg-background">
             {values.cover_image_url ? (
               <img src={values.cover_image_url} alt="" className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
-                Nincs borítókép
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground">
+                <ImagePlus className="h-5 w-5" />
+                <span>Előnézet</span>
               </div>
             )}
           </div>
-          <div className="flex flex-1 flex-col gap-2">
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                disabled={uploading}
-                onClick={() => coverRef.current?.click()}
-              >
-                <ImagePlus className="mr-2 h-4 w-4" />
-                {uploading ? "Feltöltés…" : "Kép feltöltése"}
-              </Button>
-              {values.cover_image_url && (
-                <Button type="button" variant="ghost" onClick={() => set("cover_image_url", "")}>
-                  Eltávolítás
-                </Button>
-              )}
-            </div>
+          <div className="flex min-w-0 flex-col gap-3">
             <input ref={coverRef} type="file" accept="image/*" hidden onChange={onCover} />
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              disabled={uploading}
+              onClick={() => coverRef.current?.click()}
+            >
+              <ImagePlus />
+              {uploading ? "Feltöltés…" : "Kép kiválasztása és feltöltése"}
+            </Button>
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <span className="h-px flex-1 bg-border" />
+              vagy adjon meg egy URL-t
+              <span className="h-px flex-1 bg-border" />
+            </div>
+            <Label htmlFor="cover-image-url" className="sr-only">
+              Borítókép URL
+            </Label>
             <Input
-              placeholder="…vagy illesszen be egy kép URL-t"
+              id="cover-image-url"
+              type="url"
+              placeholder="https://pelda.hu/kep.jpg"
               value={values.cover_image_url}
+              className="bg-background"
               onChange={(e) => set("cover_image_url", e.target.value)}
             />
+            {values.cover_image_url && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="self-start text-muted-foreground"
+                onClick={() => set("cover_image_url", "")}
+              >
+                Borítókép eltávolítása
+              </Button>
+            )}
           </div>
         </div>
       </div>
@@ -158,30 +181,63 @@ export function PostEditor({ initial }: { initial: PostValues }) {
         <Label>Tartalom</Label>
         <RichEditor value={values.content} onChange={(html) => set("content", html)} />
       </div>
-      <div className="flex flex-wrap items-center gap-6">
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={values.published}
-            onChange={(e) => set("published", e.target.checked)}
-          />
-          Megjelent
-        </label>
-        <div className="space-y-1">
-          <Label htmlFor="published_at" className="text-xs">
-            Publikálás dátuma
-          </Label>
-          <Input
-            id="published_at"
-            type="date"
-            value={values.published_at}
-            onChange={(e) => set("published_at", e.target.value)}
-          />
+      <section
+        aria-labelledby="publication-heading"
+        className="overflow-hidden rounded-xl border border-border bg-secondary/40"
+      >
+        <div className="grid gap-5 p-4 sm:grid-cols-2 sm:p-5">
+          <div className="flex items-start gap-4 rounded-lg border border-border bg-card p-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              {values.published ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5" />}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-3">
+                <Label id="publication-heading" htmlFor="published" className="cursor-pointer">
+                  Megjelenés
+                </Label>
+                <Switch
+                  id="published"
+                  checked={values.published}
+                  onCheckedChange={(published) => set("published", published)}
+                  aria-describedby="publication-description"
+                />
+              </div>
+              <p id="publication-description" className="mt-1 text-sm text-muted-foreground">
+                {values.published
+                  ? "A szakcikk megjelenik a weboldalon."
+                  : "A szakcikk piszkozatként, csak az admin felületen látható."}
+              </p>
+            </div>
+          </div>
+          <div className="rounded-lg border border-border bg-card p-4">
+            <Label htmlFor="published_at" className="flex items-center gap-2">
+              <CalendarDays className="h-4 w-4 text-muted-foreground" />
+              Publikálás dátuma
+            </Label>
+            <Input
+              id="published_at"
+              type="date"
+              className="mt-2"
+              value={values.published_at}
+              onChange={(e) => set("published_at", e.target.value)}
+            />
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              {values.published
+                ? "Üresen hagyva mentéskor a mai dátumot használjuk."
+                : "A dátum a publikáláskor lesz érvényes."}
+            </p>
+          </div>
         </div>
-      </div>
-      <Button type="submit" disabled={pending}>
-        {pending ? "Mentés…" : "Mentés"}
-      </Button>
+        <div className="flex flex-col gap-3 border-t border-border bg-card/70 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <p className="text-sm text-muted-foreground">
+            Mentse a módosításokat a szakcikk frissítéséhez.
+          </p>
+          <Button type="submit" disabled={pending} className="w-full sm:w-auto">
+            <Save className="h-4 w-4" />
+            {pending ? "Mentés…" : "Szakcikk mentése"}
+          </Button>
+        </div>
+      </section>
     </form>
   );
 }

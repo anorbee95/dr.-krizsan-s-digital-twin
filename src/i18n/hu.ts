@@ -173,6 +173,10 @@ export const hu = {
     errPhone: "Kérem adja meg a telefonszámát",
     errMessage: "Kérem foglalja össze röviden jogi kérdését (legalább 10 karakter)",
     successToast: "Köszönöm a megkeresést! Hamarosan válaszolok.",
+    emailWarning:
+      "Üzenetét rögzítettem, de az email értesítés küldése nem sikerült. Kérem, sürgős ügyben telefonon keressen.",
+    serverConfigError:
+      "A beküldés technikai hiba miatt nem sikerült. Kérem, próbálja újra később.",
     failToast: "A beküldés nem sikerült. Kérem próbálja újra később.",
     doneTitle: "Köszönöm a megkeresését!",
     doneBefore:

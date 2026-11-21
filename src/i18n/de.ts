@@ -341,6 +341,10 @@ export const de: Dict = {
     errPhone: "Bitte geben Sie Ihre Telefonnummer an",
     errMessage: "Bitte fassen Sie Ihre Rechtsfrage kurz zusammen (mindestens 10 Zeichen)",
     successToast: "Vielen Dank für Ihre Anfrage! Ich antworte Ihnen in Kürze.",
+    emailWarning:
+      "Ihre Nachricht wurde gespeichert, aber die E-Mail-Benachrichtigung konnte nicht gesendet werden. Bitte rufen Sie in dringenden Fällen an.",
+    serverConfigError:
+      "Ihre Nachricht konnte aufgrund eines technischen Fehlers nicht übermittelt werden. Bitte versuchen Sie es später erneut.",
     failToast: "Das Senden ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
     doneTitle: "Vielen Dank für Ihre Anfrage!",
     doneBefore: "Ich habe Ihre Nachricht erhalten und melde mich in Kürze bei Ihnen. In dringenden Fällen rufen Sie mich bitte unter",

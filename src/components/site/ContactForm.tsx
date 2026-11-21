@@ -44,9 +44,13 @@ export function ContactForm() {
       if (result.ok) {
         setDone(true);
         setValues(EMPTY);
-        toast.success(t.form.successToast);
+        if (result.emailSent) {
+          toast.success(t.form.successToast);
+        } else {
+          toast.warning(t.form.emailWarning);
+        }
       } else {
-        toast.error(result.error);
+        toast.error(result.error === "server_config" ? t.form.serverConfigError : result.error);
       }
     } catch {
       toast.error(t.form.failToast);

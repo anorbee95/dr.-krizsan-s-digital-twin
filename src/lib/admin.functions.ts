@@ -1,9 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 
-async function assertAdmin(context: { supabase: any; userId: string }) {
+async function assertAdmin(context: { supabase: SupabaseClient<Database>; userId: string }) {
   const { data, error } = await context.supabase.rpc("has_role", {
     _user_id: context.userId,
     _role: "admin",
@@ -15,11 +17,12 @@ async function assertAdmin(context: { supabase: any; userId: string }) {
 export const getMyAdminStatus = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data } = await context.supabase.rpc("has_role", {
+    const { data, error } = await context.supabase.rpc("has_role", {
       _user_id: context.userId,
       _role: "admin",
     });
-    return { isAdmin: Boolean(data) };
+    if (error) throw new Error(error.message);
+    return { isAdmin: data === true };
   });
 
 export const listSubmissions = createServerFn({ method: "GET" })
@@ -54,10 +57,7 @@ export const deleteSubmission = createServerFn({ method: "POST" })
   .inputValidator((input: { id: string }) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ context, data }) => {
     await assertAdmin(context);
-    const { error } = await context.supabase
-      .from("contact_submissions")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await context.supabase.from("contact_submissions").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
