@@ -3,7 +3,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { SITE } from "@/content/site";
 import { getPublishedPost } from "@/lib/blog.functions";
-import DisclaimerImageAsset from "../../assets/blog-footer.avif.asset.json";
+import BlogFooter from "../../assets/blog-footer.avif";
 
 const ARTICLE_DISCLAIMER =
   "Jelen szakmai cikk csupán tájékoztató jellegű, amely nem minősül jogi tanácsadásnak. Kérem mindig vegye figyelembe a megjelenési dátumot, mivel a jogszabály változhat, és a cikkben szereplő információ idővel elavulhat. Naprakész jogi tanácsért konzultáljon velem az alábbi elérhetőségeken:";
@@ -87,27 +87,37 @@ function Post() {
         </div>
       </section>
       <div className="bg-background">
-      <article className="mx-auto max-w-3xl px-4 py-20">
-        {post.cover_image_url && (
-          <img
-            src={post.cover_image_url}
-            alt={post.title}
-            className="mt-8 w-full rounded-xl object-cover"
+        <article className="mx-auto max-w-3xl px-4 py-20">
+          {post.cover_image_url && (
+            <img
+              src={post.cover_image_url}
+              alt={post.title}
+              className="mt-8 w-full rounded-xl object-cover"
+            />
+          )}
+          <div
+            className="article-content mt-10"
+            dangerouslySetInnerHTML={{ __html: toHtml(post.content ?? "") }}
           />
-        )}
-        <div
-          className="article-content mt-10"
-          dangerouslySetInnerHTML={{ __html: toHtml(post.content ?? "") }}
-        />
-        <aside className="mt-16 rounded-2xl border border-border bg-secondary p-6 sm:p-8">
-          <p className="text-sm italic leading-relaxed text-muted-foreground">{ARTICLE_DISCLAIMER}</p>
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-primary">
-            <a href={`mailto:${SITE.email}`} className="hover:text-accent">{SITE.email}</a>
-            <a href={SITE.phoneHref} className="hover:text-accent">{SITE.phone}</a>
-          </div>
-          <img src={DisclaimerImageAsset.url} alt="dr. Krizsán Zoltán ügyvéd" className="mt-6 w-full rounded-xl object-cover" />
-        </aside>
-      </article>
+          <aside className="mt-16 rounded-2xl border border-border bg-secondary p-6 sm:p-8">
+            <p className="text-sm italic leading-relaxed text-muted-foreground">
+              {ARTICLE_DISCLAIMER}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-primary">
+              <a href={`mailto:${SITE.email}`} className="hover:text-accent">
+                {SITE.email}
+              </a>
+              <a href={SITE.phoneHref} className="hover:text-accent">
+                {SITE.phone}
+              </a>
+            </div>
+            <img
+              src={BlogFooter}
+              alt="dr. Krizsán Zoltán ügyvéd"
+              className="mt-6 w-full rounded-xl object-cover"
+            />
+          </aside>
+        </article>
       </div>
     </PageShell>
   );
